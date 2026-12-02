@@ -1,5 +1,5 @@
 // Menyimpan semua file game di tablet supaya bisa dimainkan tanpa internet.
-const VERSION = 'tuttutbrum-v1';
+const VERSION = 'tuttutbrum-v2';
 const VOICES = ['halo', 'mau_kemana', 'kereta', 'merah', 'hijau', 'kucing', 'ayam', 'sapi', 'kambing', 'bebek',
   'palang', 'bis_datang', 'pintu', 'satu', 'dua', 'tiga', 'berangkat', 'klakson', 'sein', 'hujan',
   'kotor', 'busa', 'semprot', 'bersih', 'kemana', 'cilukba', 'ambulans', 'pemadam', 'motor',

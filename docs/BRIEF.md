@@ -125,7 +125,7 @@ Bahasa: **Bahasa Indonesia**.
 ## 10. Yang Perlu Pak Dir Validasi
 
 1. ~~Perangkat~~: tablet Android Huawei (sudah dijawab).
-2. **Nama panggilan anak**: belum diberikan. Kirim namanya, nanti dibuatkan 1 sapaan tambahan dengan suara yang sama.
+2. ~~Nama panggilan anak~~: Uwais. Dipakai di sapaan awal, "Betul! Pintar, Uwais!", "Uwais pintar sekali!", dan "Dadah, Uwais!".
 3. **Suara**: setuju direkam suara Bapak/Ibu nanti? Sementara pakai suara komputer.
 4. ~~Nama game~~: "Tut Tut Brum" disetujui.
 5. **Isi 4 dunia** di bagian 4: ada yang mau ditambah/dibuang? Misalnya kereta/bis yang sering dia lihat di Makassar.
