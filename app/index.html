@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tut Tut Brum</title>
+  <meta name="description" content="Game sentuh kereta dan bis untuk balita. Tanpa iklan, tanpa internet.">
+  <meta name="theme-color" content="#F4EBDD">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="chrome" aria-label="Tombol game">
+    <button id="homeBtn" class="chrome-btn home-btn" type="button" aria-label="Kembali ke rel utama" hidden>
+      <svg viewBox="0 0 80 80" aria-hidden="true" width="80" height="80">
+        <path d="M12 40 L40 14 L68 40" fill="none" stroke="#1F2A44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 36 V66 H60 V36" fill="#E5A823" stroke="#1F2A44" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="33" y="46" width="14" height="20" fill="#C8442F" stroke="#1F2A44" stroke-width="5"/>
+      </svg>
+    </button>
+    <button id="lockBtn" class="chrome-btn lock-btn" type="button" aria-label="Pintu orang tua: tahan 3 detik">
+      <span class="lock-ring" aria-hidden="true"></span>
+      <svg viewBox="0 0 48 48" aria-hidden="true" width="34" height="34">
+        <path d="M15 22 V16 a9 9 0 0 1 18 0 V22" fill="none" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/>
+        <rect x="10" y="21" width="28" height="20" rx="5" fill="#1F2A44"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="stage" aria-live="polite"></main>
+  <div id="iris" aria-hidden="true"></div>
+
+  <section id="start" class="start" aria-labelledby="startTitle">
+    <h1 id="startTitle" class="start-title">Tut Tut Brum</h1>
+    <button id="startBtn" class="start-btn" type="button" disabled>
+      <svg viewBox="-20 -280 400 300" aria-hidden="true" width="340" height="255" id="startLoco"></svg>
+      <span class="start-label">Menyiapkan suara…</span>
+    </button>
+    <p class="start-note" id="startNote">Untuk orang tua: putar tablet mendatar, nyalakan suara. Tahan gembok di pojok kanan atas 3 detik untuk pengaturan.</p>
+  </section>
+
+  <div class="rotate" aria-hidden="true">
+    <svg viewBox="0 0 200 200" width="160" height="160">
+      <rect x="60" y="30" width="80" height="140" rx="12" fill="#E5A823" stroke="#1F2A44" stroke-width="7" class="rotate-tab"/>
+    </svg>
+    <p>Putar tablet mendatar ya</p>
+  </div>
+
+  <dialog id="parent" class="parent" aria-labelledby="parentTitle">
+    <form method="dialog" class="parent-form">
+      <h2 id="parentTitle">Pengaturan orang tua</h2>
+
+      <fieldset>
+        <legend>Waktu main</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="timer" value="10"> 10 menit</label>
+          <label><input type="radio" name="timer" value="15"> 15 menit</label>
+          <label><input type="radio" name="timer" value="20"> 20 menit</label>
+          <label><input type="radio" name="timer" value="0"> Tanpa batas</label>
+        </div>
+        <p class="hint" id="timeLeft"></p>
+        <button type="button" id="resetTimer" class="btn-quiet">Mulai hitung ulang dari sekarang</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Suara</legend>
+        <label class="row"><input type="checkbox" id="soundOn"> Suara menyala</label>
+        <label class="row" for="volume">Volume</label>
+        <input type="range" id="volume" min="0.2" max="1" step="0.1">
+      </fieldset>
+
+      <details>
+        <summary>Supaya anak tidak keluar dari game (Huawei)</summary>
+        <ol>
+          <li>Buka <b>Setelan</b> &gt; <b>Keamanan</b> &gt; <b>Lainnya</b> &gt; <b>Penyematan layar</b>, lalu nyalakan.</li>
+          <li>Buka game ini, tekan tombol <b>Terbaru</b> (kotak), lalu ketuk ikon pin pada game.</li>
+          <li>Untuk melepas: tahan tombol <b>Kembali</b> dan <b>Terbaru</b> bersamaan.</li>
+        </ol>
+        <p class="hint">Letak menu bisa sedikit berbeda tergantung versi EMUI / HarmonyOS.</p>
+      </details>
+
+      <div class="parent-actions">
+        <button type="button" id="exitGame" class="btn-quiet">Tidurkan kereta sekarang</button>
+        <button value="close" class="btn-main" id="closeParent">Kembali main</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # DESIGN.md: Tut Tut Brum (nama kerja)
 
-Arah visual game. Dibaca sebelum membuat UI. Disetujui: **belum** (draft v1).
+Arah visual game. Dibaca sebelum membuat UI. Disetujui: ya (v1, dipakai di `app/`).
 
 ## Design Read
 

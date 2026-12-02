@@ -1,7 +1,7 @@
 # Brief Game: "Tut Tut Brum" (nama kerja)
 
 Game sentuh untuk anak usia 2 tahun yang suka kereta dan bis.
-Status: **DRAFT BRIEF v1**, menunggu persetujuan Pak Dir.
+Status: **v1 disetujui dan sudah dibangun** (folder `app/`).
 
 ---
 
@@ -62,6 +62,14 @@ Layar utama: **rel kereta yang berkelok**, dengan 4 "stasiun" bergambar. Anak pe
 - Anak pencet mulut terowongan, kereta keluar: "Cilukba!" dengan warna/gerbong berbeda tiap kali.
 - Melatih konsep benda tetap ada walau tidak terlihat.
 
+### E. Kota Bunyi (edukasi suara, tambahan permintaan Pak Dir)
+- Satu kota dengan 7 kendaraan: pesawat, kapal laut, motor, sepeda, ambulans, pete-pete, mobil pemadam kebakaran.
+- Pencet kendaraan: bunyi khasnya keluar dulu, lalu narator menyebut nama dan menirukan bunyinya ("Ambulans! Nguing nguing!"). Kendaraan bergerak, lampu sirene berkedip.
+- **Tebak bunyi**: pencet gambar telinga. Narator bilang "Dengar! Bunyi apa ini?", lalu satu bunyi diputar. Anak mencari kendaraannya.
+  - Benar: bintang hijau + "Betul! Pintar!"
+  - Salah: tidak ada hukuman. Anak tetap mendengar nama kendaraan yang ia pencet, lalu bunyi tebakan diulang.
+  - Pencet telinga lagi saat menebak = ulangi bunyinya.
+
 ### Penutup sesi: "Keretanya Bobo"
 Saat timer orang tua habis, apa pun yang sedang dimainkan, kereta pelan-pelan masuk depo, lampu meredup, suara lembut "Keretanya capek, bobo dulu ya. Dadah!" Layar lalu diam dan anak tidak bisa membukanya lagi tanpa orang tua.
 
@@ -78,6 +86,8 @@ Susun gerbong warna, kereta di malam hari (lampu), bis sekolah antar-jemput, pil
 | Musik latar | Tidak ada di versi 1 | Supaya anak fokus ke bunyi sebab-akibat |
 
 Bahasa: **Bahasa Indonesia**.
+
+**Yang dipakai di v1:** 41 kalimat narasi dibuat dengan ElevenLabs, suara **"Indah - Clear and Nurturing"** (perempuan Indonesia, lembut, untuk materi belajar). File tersimpan di `app/audio/`, jadi tidak perlu internet. Nama panggilan anak belum dimasukkan karena namanya belum diberikan; sapaan sementara "Halo, sayang!".
 
 ## 6. Keamanan dan Kontrol Orang Tua
 
@@ -114,8 +124,8 @@ Bahasa: **Bahasa Indonesia**.
 
 ## 10. Yang Perlu Pak Dir Validasi
 
-1. **Perangkat**: tablet apa yang dipakai? (iPad / Android, ukuran layar)
-2. **Nama panggilan anak**: supaya game bisa menyapa, misalnya "Halo, [nama]! Ayo naik kereta!" (opsional)
+1. ~~Perangkat~~: tablet Android Huawei (sudah dijawab).
+2. **Nama panggilan anak**: belum diberikan. Kirim namanya, nanti dibuatkan 1 sapaan tambahan dengan suara yang sama.
 3. **Suara**: setuju direkam suara Bapak/Ibu nanti? Sementara pakai suara komputer.
-4. **Nama game**: "Tut Tut Brum" hanya nama kerja. Boleh diganti.
+4. ~~Nama game~~: "Tut Tut Brum" disetujui.
 5. **Isi 4 dunia** di bagian 4: ada yang mau ditambah/dibuang? Misalnya kereta/bis yang sering dia lihat di Makassar.
