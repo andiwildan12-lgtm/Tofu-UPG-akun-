@@ -7,8 +7,9 @@ import cuci from './scenes/cuci.js';
 import terowongan from './scenes/terowongan.js';
 import kota from './scenes/kota.js';
 import bobo from './scenes/bobo.js';
+import jalan from './scenes/jalan.js';
 
-const SCENES = { home, kereta, bis, cuci, terowongan, kota, bobo };
+const SCENES = { home, kereta, bis, cuci, terowongan, kota, bobo, jalan };
 
 const $ = (s) => document.querySelector(s);
 const stage = $('#stage');
@@ -70,7 +71,90 @@ function armIdle() {
   }, 7000);
 }
 
+/* ---------- Pujian untuk Uwais ---------- */
+
+const PRAISE = ['puji1', 'puji2', 'puji3', 'puji4', 'puji5', 'puji6', 'puji7', 'puji8', 'puji9', 'puji10'];
+let praiseBag = [];
+let lastPraise = '';
+// Diacak seperti kantong: semua pujian terdengar dulu sebelum ada yang diulang.
+function nextPraise() {
+  if (!praiseBag.length) {
+    praiseBag = PRAISE.filter((p) => p !== lastPraise).sort(() => Math.random() - 0.5);
+  }
+  lastPraise = praiseBag.pop();
+  return lastPraise;
+}
+
+const CONFETTI = ['#C8442F', '#E5A823', '#8FB8D8', '#2E9E5B', '#FFFDF8'];
+function confetti(x = window.innerWidth / 2, y = window.innerHeight * 0.4) {
+  if (reducedMotion) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  document.body.append(layer);
+  const n = 34;
+  for (let i = 0; i < n; i += 1) {
+    const p = document.createElement('i');
+    const c = CONFETTI[i % CONFETTI.length];
+    const w = 14 + Math.random() * 14;
+    p.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w * (Math.random() < 0.5 ? 0.6 : 1)}px;background:${c};border-radius:${Math.random() < 0.4 ? '50%' : '4px'}`;
+    layer.append(p);
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+    const r = 180 + Math.random() * 260;
+    const dx = Math.cos(a) * r;
+    const dy = Math.sin(a) * r - 160;
+    p.animate([
+      { transform: 'translate(-50%,-50%) scale(0.3) rotate(0)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: 0.45 },
+      { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 420}px)) scale(0.9) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+    ], { duration: 1700 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+  }
+  setTimeout(() => layer.remove(), 2500);
+}
+
+// Momen berhasil: jingle + kertas warna-warni + pujian dengan nama Uwais.
+async function praise(at, voice) {
+  let pos = at;
+  if (at && at.getBoundingClientRect) {
+    const r = at.getBoundingClientRect();
+    pos = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  confetti(pos?.x, pos?.y);
+  const d = sfx('fanfare');
+  await wait(d * 700);
+  await say(voice || nextPraise());
+}
+
+/* ---------- Benda latar yang juga bisa dipencet (awan, matahari, burung, bunga) ---------- */
+
+function onFun(ev) {
+  const el = ev.target.closest?.('[data-fun]');
+  if (!el || ev.target.closest('[data-act]')) return;
+  armIdle();
+  const kind = el.dataset.fun;
+  const box = { transformBox: 'fill-box', transformOrigin: 'center' };
+  Object.assign(el.style, box);
+  if (el.getAnimations().length) return;
+  if (kind === 'cloud') {
+    sfx('pop');
+    anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.25, 0.8)' }, { transform: 'scale(0.9, 1.15)' }, { transform: 'scale(1)' }], { duration: 600, fill: 'none' });
+  } else if (kind === 'sun') {
+    sfx('sparkle');
+    anim(el, [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(180deg) scale(1.2)' }, { transform: 'rotate(360deg) scale(1)' }], { duration: 1000, fill: 'none' });
+  } else if (kind === 'bird') {
+    sfx('tweet');
+    anim(el, [
+      { transform: 'translate(0,0)' }, { transform: 'translate(60px,-120px) rotate(-10deg)' },
+      { transform: 'translate(140px,-60px) rotate(6deg)' }, { transform: 'translate(0,0)' },
+    ], { duration: 1600, fill: 'none' });
+  } else if (kind === 'flower') {
+    sfx('hop');
+    anim(el, [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-14deg) scale(1.3)' }, { transform: 'rotate(10deg) scale(1.15)' }, { transform: 'rotate(0) scale(1)' }], { duration: 700, fill: 'none' });
+  }
+}
+stage.addEventListener('pointerdown', onFun);
+
 const api = {
+  praise, confetti,
   say, sfx, sfxThenSay, stopVoice, wait, anim, reducedMotion,
   svg: makeSvg,
   hint(...els) { hintTargets.push(...els.filter(Boolean)); },

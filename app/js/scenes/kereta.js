@@ -1,4 +1,4 @@
-import { C, locomotive, carriage, cloud, hills, rails, ANIMALS, ANIMAL_ORDER } from '../art.js';
+import { C, locomotive, carriage, cloud, hills, rails, bird, flower, ANIMALS, ANIMAL_ORDER } from '../art.js';
 
 const S = `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
 const RAIL_Y = 760;
@@ -10,10 +10,12 @@ export default {
       <rect width="1600" height="1000" fill="${C.sky}"/>
       ${cloud(300, 180, 1)}${cloud(980, 130, 0.85)}
       ${hills(600, [C.skyL, C.creamD])}
+      ${bird(700, 300, 0.9)}${bird(1500, 380, 0.8)}
       <rect x="0" y="${RAIL_Y - 10}" width="1600" height="400" fill="${C.creamD}"/>
       <rect x="0" y="${RAIL_Y + 60}" width="1600" height="200" fill="${C.creamDD}"/>
       <path d="M0 ${RAIL_Y + 60} H1600" stroke="${C.ink}" stroke-width="5"/>
       ${rails(RAIL_Y)}
+      ${flower(520, 950, C.must)}${flower(900, 960, C.paper)}${flower(1500, 950, C.red)}
 
       <!-- Sinyal kereta -->
       <g class="signal" data-act="signal" aria-label="Lampu sinyal" transform="translate(1310 ${RAIL_Y})" filter="url(#lift)">
@@ -97,7 +99,8 @@ export default {
       await api.anim(train, [{ transform: 'translateX(-1700px)' }, { transform: 'translateX(0)' }], { duration: 2600, easing: 'ease-out' });
       setSignal(false);
       api.sfx('signal');
-      api.say('merah');
+      await api.say('merah');
+      await api.praise(train);
       tripping = false;
     };
 
@@ -116,7 +119,9 @@ export default {
       api.anim(pax.querySelector('.pop'), [
         { transform: 'translateY(120px)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' },
       ], { duration: 420, delay: 120, easing: 'ease-out' });
-      api.say(id);
+      await api.say(id);
+      // Semua lima hewan sudah muncul: puji.
+      if (nextAnimal % ANIMAL_ORDER.length === 0) api.praise(car);
     };
 
     const unbind = api.bind(svg, async (act, el) => {

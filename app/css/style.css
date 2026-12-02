@@ -270,3 +270,8 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--ink); }
   .home-btn svg { width: 58px; height: 58px; }
   .start-note { display: none; }
 }
+
+/* ---------- Kertas warna-warni saat berhasil ---------- */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 25; overflow: hidden; }
+.confetti i { position: absolute; display: block; border: 3px solid var(--ink); }
+.fun { cursor: pointer; }

@@ -1,4 +1,4 @@
-import { C, locomotive, carriage, cloud, sun, hills } from '../art.js';
+import { C, locomotive, carriage, cloud, sun, hills, bird, flower } from '../art.js';
 
 const S = `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
 const S3 = `stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -80,7 +80,10 @@ export default {
       <path d="${TRACK}" fill="none" stroke="${C.creamD}" stroke-width="20"/>
       <path id="trackPath" d="${TRACK}" fill="none" stroke="none"/>
       <g id="places"></g>
-      <g id="homeTrain"><g id="homeTrainInner" transform="scale(0.42)">
+      ${flower(120, 900, C.red)}${flower(470, 930, C.must)}${flower(980, 915, C.paper)}${flower(1480, 900, C.red)}
+      ${bird(640, 300, 0.9)}${bird(1250, 330, 0.8)}
+      <g id="homeTrain"><g id="homeTrainInner" data-act="jalan" aria-label="Jalan-jalan naik kereta" transform="scale(0.42)">
+        <rect x="-320" y="-300" width="700" height="320" fill="transparent"/>
         <g transform="translate(-300 0)">${carriage(C.red, C.must)}</g>
         <g transform="translate(-14 0)">${locomotive()}</g>
       </g></g>
@@ -142,6 +145,17 @@ export default {
 
     const unbind = api.bind(svg, async (act, el) => {
       if (moving) return;
+      if (act === 'jalan') {
+        moving = true;
+        api.say('j_ayo');
+        api.sfx('trainHorn');
+        el.animate([{ transform: 'scale(0.42) translateY(0)' }, { transform: 'scale(0.42) translateY(-40px)' }, { transform: 'scale(0.42) translateY(0)' }], { duration: 500 });
+        await api.wait(1400);
+        const r = el.getBoundingClientRect();
+        moving = false;
+        api.go('jalan', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        return;
+      }
       const p = PLACES.find((q) => q.id === act);
       if (!p) return;
       moving = true;
@@ -156,7 +170,7 @@ export default {
       api.go(p.id, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
     });
 
-    api.hint(...svg.querySelectorAll('.place'));
+    api.hint(...svg.querySelectorAll('.place'), svg.querySelector('#homeTrainInner'));
     const greet = setTimeout(() => api.say('mau_kemana'), 6000);
 
     return () => {

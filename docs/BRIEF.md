@@ -1,7 +1,7 @@
 # Brief Game: "Tut Tut Brum" (nama kerja)
 
 Game sentuh untuk anak usia 2 tahun yang suka kereta dan bis.
-Status: **v1 disetujui dan sudah dibangun** (folder `app/`).
+Status: **v1 dibangun, v1.1 menambah Perjalanan Jauh dan pujian untuk Uwais** (folder `app/`).
 
 ---
 
@@ -70,6 +70,21 @@ Layar utama: **rel kereta yang berkelok**, dengan 4 "stasiun" bergambar. Anak pe
   - Salah: tidak ada hukuman. Anak tetap mendengar nama kendaraan yang ia pencet, lalu bunyi tebakan diulang.
   - Pencet telinga lagi saat menebak = ulangi bunyinya.
 
+### F. Perjalanan Jauh (v1.1, permintaan Pak Dir: lebih panjang dan lebih interaktif)
+Pintu masuk: pencet kereta kecil di layar utama. Kereta 3 gerbong jalan jauh, kamera ikut, 6 perhentian. Tiap perhentian butuh satu sentuhan, lalu Uwais dipuji:
+1. Lampu sinyal merah: pencet, jadi hijau.
+2. Sapi di rel: pencet kereta (klakson), sapi minggir.
+3. Stasiun: pencet 3 penumpang, mereka naik ke gerbong sambil dihitung satu, dua, tiga.
+4. Jembatan: pencet kapal di bawah jembatan.
+5. Terowongan gelap: pencet kereta, lampu depan menyala.
+6. Pantai: kertas warna-warni, lalu 5 balon untuk dipecahkan. Setelah semua pecah, kembali ke layar utama.
+Kalau Uwais diam 10 detik di perhentian, narator mengajak lagi. Di sepanjang jalan, burung, bunga, awan, dan kereta tetap bisa dipencet.
+
+### Pujian dan benda latar (v1.1)
+- 10 kalimat pujian dengan nama Uwais ("Hebat, Uwais!", "Hore! Uwais berhasil!", dst.), diputar acak tanpa pengulangan berturut-turut, disertai jingle pendek dan kertas warna-warni.
+- Dipakai di: semua perhentian Perjalanan Jauh, kereta selesai lewat (sinyal/palang), lima hewan sudah muncul, 3 penumpang bis naik, bis bersih, cilukba, dan tebak bunyi benar.
+- Awan, matahari, burung, dan bunga di latar ikut bisa dipencet (bergoyang/berputar/terbang dengan bunyi).
+
 ### Penutup sesi: "Keretanya Bobo"
 Saat timer orang tua habis, apa pun yang sedang dimainkan, kereta pelan-pelan masuk depo, lampu meredup, suara lembut "Keretanya capek, bobo dulu ya. Dadah!" Layar lalu diam dan anak tidak bisa membukanya lagi tanpa orang tua.
 
@@ -87,7 +102,7 @@ Susun gerbong warna, kereta di malam hari (lampu), bis sekolah antar-jemput, pil
 
 Bahasa: **Bahasa Indonesia**.
 
-**Yang dipakai di v1:** 41 kalimat narasi dibuat dengan ElevenLabs, suara **"Indah - Clear and Nurturing"** (perempuan Indonesia, lembut, untuk materi belajar). File tersimpan di `app/audio/`, jadi tidak perlu internet. Nama panggilan anak belum dimasukkan karena namanya belum diberikan; sapaan sementara "Halo, sayang!".
+**Yang dipakai:** 61 kalimat narasi (41 di v1, 20 tambahan di v1.1) dibuat dengan ElevenLabs, suara **"Indah - Clear and Nurturing"** (perempuan Indonesia, lembut, untuk materi belajar). File tersimpan di `app/audio/`, jadi tidak perlu internet. Nama panggilan Uwais dipakai di sapaan dan pujian.
 
 ## 6. Keamanan dan Kontrol Orang Tua
 

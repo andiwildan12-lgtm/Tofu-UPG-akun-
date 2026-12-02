@@ -1,4 +1,4 @@
-import { C, bus, cloud, sun, hills, ANIMALS } from '../art.js';
+import { C, bus, cloud, sun, hills, ANIMALS, bird } from '../art.js';
 
 const S = `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
 const S3 = `stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -21,8 +21,9 @@ export default {
       <rect width="1600" height="1000" fill="${C.sky}"/>
       <g class="sky-sun">${sun(1300, 170)}</g>
       ${cloud(560, 170, 1)}${cloud(980, 230, 0.8)}
-      <g class="rain-cloud" opacity="0">${cloud(800, 160, 1.6)}${cloud(1180, 200, 1.3)}${cloud(420, 210, 1.2)}</g>
+      <g class="rain-cloud" opacity="0" pointer-events="none">${cloud(800, 160, 1.6)}${cloud(1180, 200, 1.3)}${cloud(420, 210, 1.2)}</g>
       ${hills(560, [C.skyL, C.creamD])}
+      ${bird(240, 360, 0.9)}${bird(1480, 420, 0.8)}
       <rect x="0" y="720" width="1600" height="110" fill="${C.creamD}"/>
       <rect x="0" y="${ROAD_Y - 30}" width="1600" height="300" fill="${C.creamDD}"/>
       <path d="M0 ${ROAD_Y - 30} H1600" stroke="${C.ink}" stroke-width="5"/>
@@ -111,6 +112,8 @@ export default {
         api.sfx('pop');
         await api.wait(650);
       }
+      if (!alive) return;
+      await api.praise(busEl);
       if (!alive) return;
       api.sfx('doorPsh');
       await openDoor(false);

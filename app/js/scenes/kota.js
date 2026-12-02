@@ -52,6 +52,7 @@ export default {
     const sparkG = svg.querySelector('.sparkles');
     const ear = svg.querySelector('.ear');
     let target = null;
+    let rounds = 0;
     let last = null;
     let alive = true;
     const timers = [];
@@ -120,9 +121,9 @@ export default {
       if (target && v.id === target.id) {
         target = null;
         sparkleAt(el);
-        api.sfx('sparkle');
         moveVeh(el, v);
-        await api.say('betul');
+        rounds += 1;
+        await api.praise(el, rounds % 2 ? 'betul' : undefined);
         if (alive) api.say(v.id);
       } else if (target) {
         // Salah pilih tidak dihukum: anak tetap belajar nama kendaraan yang ia sentuh, lalu bunyi tebakan diulang.

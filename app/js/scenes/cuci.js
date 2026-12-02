@@ -188,6 +188,9 @@ export default {
       spots = [];
       sparkle();
       api.sfx('sparkle');
+      api.confetti();
+      api.sfx('fanfare');
+      await api.wait(500);
       await api.say('bersih');
       timers.push(setTimeout(async () => {
         if (!alive) return;

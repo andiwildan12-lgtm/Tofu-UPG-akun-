@@ -104,6 +104,8 @@ export default {
       sparkle();
       trainTap.style.display = '';
       await api.say('cilukba');
+      if (!alive) return;
+      await api.praise(trainTap);
       timers.push(setTimeout(async () => {
         if (!alive || state !== 'out') return;
         state = 'leaving';

@@ -7,6 +7,8 @@ export const VOICE_IDS = [
   'kotor', 'busa', 'semprot', 'bersih', 'kemana', 'cilukba', 'ambulans', 'pemadam', 'motor',
   'pesawat', 'kapal', 'sepeda', 'petepete', 'tebak', 'betul', 'bobo', 'st_kereta', 'st_bis',
   'st_cuci', 'st_terowongan', 'st_kota',
+  'puji1', 'puji2', 'puji3', 'puji4', 'puji5', 'puji6', 'puji7', 'puji8', 'puji9', 'puji10',
+  'j_ayo', 'j_mulai', 'j_merah', 'j_sapi', 'j_sapi_pergi', 'j_stasiun', 'j_kapal', 'j_gelap', 'j_sampai', 'j_balon',
 ];
 
 let ctx = null;
@@ -343,6 +345,37 @@ const SFX = {
     });
     SFX.motor(t + 0.5);
     return 1.8;
+  },
+  // Jingle pendek saat berhasil: tiga nada naik.
+  fanfare(t) {
+    [523, 659, 784, 1047].forEach((f, i) => {
+      osc('triangle', f, t + i * 0.11, i === 3 ? 0.5 : 0.14, sfxBus, 0.22, 0.01, i === 3 ? 0.4 : 0.08);
+    });
+    return 0.9;
+  },
+  tweet(t) {
+    [0, 0.16, 0.32].forEach((d) => {
+      const o = osc('sine', 2400, t + d, 0.12, sfxBus, 0.16, 0.005, 0.08);
+      o.frequency.exponentialRampToValueAtTime(3600, t + d + 0.1);
+    });
+    return 0.5;
+  },
+  moo(t) {
+    const lp = lowpass(700, sfxBus);
+    const o = osc('sawtooth', 150, t, 1.3, lp, 0.3, 0.15, 0.4);
+    o.frequency.linearRampToValueAtTime(175, t + 0.4);
+    o.frequency.linearRampToValueAtTime(120, t + 1.3);
+    return 1.4;
+  },
+  dor(t) {
+    noise(t, 0.12, sfxBus, { type: 'lowpass', freq: 2500, peak: 0.7, attack: 0.002, release: 0.1 });
+    osc('sine', 180, t, 0.12, sfxBus, 0.4, 0.002, 0.1);
+    return 0.2;
+  },
+  lampOn(t) {
+    osc('sine', 880, t, 0.08, sfxBus, 0.2, 0.003, 0.05);
+    osc('sine', 1320, t + 0.08, 0.25, sfxBus, 0.18, 0.003, 0.2);
+    return 0.35;
   },
   lullaby(t) {
     [784, 659, 523, 587, 523].forEach((f, i) => osc('sine', f, t + i * 0.5, 0.48, sfxBus, 0.12, 0.05, 0.3));

@@ -173,13 +173,15 @@ export const ANIMAL_ORDER = ['kucing', 'ayam', 'sapi', 'kambing', 'bebek'];
 /* ---------- Latar ---------- */
 
 export function cloud(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})" class="cloud">
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="cloud fun" data-fun="cloud">
     <path d="M-80 20 Q-90 -14 -54 -16 Q-46 -50 -8 -44 Q20 -66 48 -38 Q86 -40 84 0 Q96 22 70 26 H-62 Q-84 28 -80 20 Z" fill="${C.paper}" ${S3}/>
-  </g>`;
+  </g></g>`;
 }
 
 export function sun(x, y) {
-  return `<g transform="translate(${x} ${y})"><circle r="58" fill="${C.must}" ${S3}/><circle r="40" fill="${C.must}" stroke="${C.paper}" stroke-width="4" opacity="0.7"/></g>`;
+  return `<g transform="translate(${x} ${y})"><g class="sun fun" data-fun="sun">
+    ${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<rect x="-7" y="-92" width="14" height="24" rx="7" fill="${C.must}" transform="rotate(${a})"/>`).join('')}
+    <circle r="58" fill="${C.must}" ${S3}/><circle r="40" fill="${C.must}" stroke="${C.paper}" stroke-width="4" opacity="0.7"/></g></g>`;
 }
 
 export function hills(y, colors = [C.skyL, C.creamD]) {
@@ -262,3 +264,27 @@ export const CITY = {
       <path d="M-186 -54 H186" stroke="${C.paper}" stroke-width="8"/>`;
   },
 };
+
+// Burung kecil (bisa dipencet di mana saja: terbang dan berkicau).
+export function bird(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bird fun" data-fun="bird">
+    <rect x="-50" y="-50" width="100" height="90" fill="transparent"/>
+    <ellipse cx="0" cy="0" rx="30" ry="22" fill="${C.skyD}" ${S3}/>
+    <circle cx="24" cy="-16" r="15" fill="${C.skyD}" ${S3}/>
+    <path d="M37 -18 L52 -13 L37 -9 Z" fill="${C.must}" ${S3}/>
+    <circle cx="27" cy="-19" r="3.5" fill="${C.ink}"/>
+    <path class="wing" d="M-12 -4 Q-2 -34 14 -8 Z" fill="${C.skyL}" ${S3}/>
+    <path d="M-28 -2 L-46 -14 L-42 6 Z" fill="${C.skyD}" ${S3}/>
+  </g></g>`;
+}
+
+// Bunga (dipencet: mekar dan bergoyang).
+export function flower(x, y, color = C.red, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="flower fun" data-fun="flower">
+    <rect x="-40" y="-110" width="80" height="120" fill="transparent"/>
+    <path d="M0 0 V-60" stroke="${C.green}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0 -26 Q-24 -40 -28 -20 Q-14 -14 0 -26 Z" fill="${C.green}" ${S3}/>
+    ${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-86" rx="12" ry="18" fill="${color}" ${S3} transform="rotate(${a} 0 -66)"/>`).join('')}
+    <circle cx="0" cy="-66" r="11" fill="${C.must}" ${S3}/>
+  </g></g>`;
+}
